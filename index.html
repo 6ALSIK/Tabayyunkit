@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TabayyunKit: Periksa Dulu Sebelum Bagikan</title>
+<style>
+:root{--bg:#f2f6f4;--card:#fff;--text:#14221f;--muted:#51625e;--accent:#0b6e5b;--accent-ink:#fff;--soft:#dcefe9;--line:#cfdcd7;--warn:#9a5b00;--warn-bg:#fdf0d8;--bad:#a32018;--bad-bg:#fbe3e0;--ok-bg:#d9f0e4;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1816;--card:#16242a;--text:#e6f0ed;--muted:#9db3ad;--accent:#4fd1b3;--accent-ink:#06211b;--soft:#1b3a34;--line:#2a4440;--warn:#f0b866;--warn-bg:#3a2d12;--bad:#ff9b92;--bad-bg:#3d1b18;--ok-bg:#16382b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1816;--card:#16242a;--text:#e6f0ed;--muted:#9db3ad;--accent:#4fd1b3;--accent-ink:#06211b;--soft:#1b3a34;--line:#2a4440;--warn:#f0b866;--warn-bg:#3a2d12;--bad:#ff9b92;--bad-bg:#3d1b18;--ok-bg:#16382b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(1.9rem,6vw,2.8rem)}h2{font-size:1.6rem}h3{font-size:1.15rem}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{border-bottom:1px solid var(--line);background:var(--card)}
+.brand{display:flex;align-items:center;justify-content:space-between;padding:14px 0 6px}
+.brand b{font-family:Georgia,serif;font-size:1.25rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding:6px 0 12px;-webkit-overflow-scrolling:touch}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:.92rem}
+nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+main{padding:26px 0 40px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 20px;font:600 1rem system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn:focus-visible,nav a:focus-visible,label:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)}
+.fwd{background:var(--soft);border-radius:12px 12px 12px 2px;padding:14px 16px;margin:20px 0;border-left:4px solid var(--warn);font-size:.95rem}
+.fwd small{display:block;color:var(--muted);margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.stats strong{display:block;font-family:Georgia,serif;font-size:1.5rem;color:var(--accent)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--card);cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:none}
+.res{border-radius:12px;padding:16px;margin-top:14px;display:none}
+.res.show{display:block}
+.res.low{background:var(--ok-bg)}.res.mid{background:var(--warn-bg)}.res.high{background:var(--bad-bg)}
+.step{display:flex;gap:14px;margin-bottom:12px}
+.step .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700}
+.dalil{border-left:3px solid var(--accent);padding:4px 12px;margin:8px 0 0;color:var(--muted);font-size:.93rem}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--text);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;font:inherit;cursor:pointer}
+.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.right{border-color:var(--accent);background:var(--ok-bg)}.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.fb{padding:12px 14px;border-radius:10px;background:var(--soft);margin:10px 0;display:none}
+.fb.show{display:block}
+.bar{height:8px;background:var(--line);border-radius:99px;margin-bottom:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.tl{border-left:2px solid var(--line);margin:8px 0 8px 8px;padding-left:18px}
+.tl details{margin-bottom:10px}
+.tl summary{cursor:pointer;font-weight:600;padding:6px 0}
+.tl summary::marker{color:var(--accent)}
+.note{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:20px}
+.eb details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:10px}.eb summary{cursor:pointer;font-family:Georgia,serif;font-weight:700;font-size:1.05rem;padding:12px 0}.eb summary::marker{color:var(--accent)}.eb ul{padding-left:20px;margin:0 0 1em}.eb li{margin-bottom:4px}.eb p,.eb ul{font-size:.97rem}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><b>TabayyunKit</b><span class="muted" style="font-size:.85rem">Literasi digital untuk mahasiswa</span></div>
+<nav id="nav" aria-label="Menu utama">
+<a href="#beranda">Beranda</a><a href="#cek">Cek hoaks</a><a href="#alur">Alur tabayyun</a><a href="#kuis">Kuis</a><a href="#kasus">Studi kasus</a><a href="#pelajari">Pelajari</a>
+</nav></div></header>
+
+<main><div class="wrap">
+
+<section class="view" id="v-beranda">
+<h1>Sebelum menekan “Bagikan”, periksa dulu.</h1>
+<p class="muted">Pesan berantai bernuansa agama sering sampai ke ponsel kita dalam keadaan sudah marah atau takut. Di sinilah tabayyun berguna: berhenti sejenak, lalu periksa.</p>
+<div class="fwd"><small>Pesan diteruskan berkali-kali (contoh rekaan)</small>“SEBARKAN! Kelompok tertentu akan melarang ibadah di kota kita. Kalau tidak segera disebar, kita yang rugi.”</div>
+<a class="btn" href="#cek">Periksa pesan seperti ini</a> &nbsp; <a class="btn alt" href="#alur">Lihat 4 langkah tabayyun</a>
+<div class="stats" aria-label="Temuan survei mini">
+<div><strong>92%</strong>dari 25 mahasiswa pernah melihat informasi bohong bernuansa agama</div>
+<div><strong>100%</strong>mengaku memeriksa sumber, tetapi hanya 88% pernah menegur atau melapor</div>
+<div><strong>100%</strong>setuju literasi digital dan tabayyun perlu diperkuat</div>
+</div>
+<p class="note">Sumber: kuesioner Mahasiswa Teknik Industri Universitas Andalas angkatan 2026 (n = 25, convenience sampling, laporan diri). Hasil tidak dapat digeneralisasi.</p>
+</section>
+
+<section class="view" id="v-cek">
+<h2>Cek ciri hoaks</h2>
+<p class="muted">Centang ciri yang kamu temukan pada pesan atau unggahan yang kamu terima.</p>
+<div id="chks"></div>
+<button class="btn" id="btnCek">Lihat hasil</button> <button class="btn alt" id="btnReset">Ulangi</button>
+<div class="res" id="res" role="status"></div>
+<p class="note">Alat ini membantu berpikir kritis, bukan penentu final benar atau salahnya sebuah informasi. Selalu bandingkan dengan sumber resmi.</p>
+</section>
+
+<section class="view" id="v-alur">
+<h2>Alur tabayyun: 4 langkah</h2>
+<p class="muted">Lakukan urut setiap kali menerima kabar yang memancing emosi.</p>
+<div class="card step"><div class="n">1</div><div><h3>Berhenti</h3><p>Jangan langsung membalas atau meneruskan. Tarik napas dan tanyakan: apa yang pesan ini ingin aku rasakan?</p><div class="dalil">“Jika seseorang yang fasik datang kepadamu membawa berita, maka telitilah kebenarannya.” (QS. Al-Hujurat [49]: 6)</div></div></div>
+<div class="card step"><div class="n">2</div><div><h3>Periksa sumber</h3><p>Siapa yang pertama kali menyebarkan? Apakah ada nama, tanggal, dan tempat yang jelas, atau hanya mencatut tokoh dan lembaga?</p><div class="dalil">“Janganlah engkau mengikuti sesuatu yang engkau tidak mempunyai ilmu tentangnya.” (QS. Al-Isra’ [17]: 36)</div></div></div>
+<div class="card step"><div class="n">3</div><div><h3>Bandingkan</h3><p>Cari di media arus utama dan situs pemeriksa fakta, misalnya <a href="https://turnbackhoax.id" target="_blank" rel="noopener">turnbackhoax.id</a> milik Mafindo. Kalau tidak ditemukan di mana pun, waspadai.</p></div></div>
+<div class="card step"><div class="n">4</div><div><h3>Putuskan</h3><p>Jika terbukti keliru: jangan bagikan, laporkan lewat fitur platform, dan tegur dengan santun. Jika belum bisa dipastikan: lebih baik diam.</p><div class="dalil">“Barang siapa beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau diam.” (HR. Bukhari no. 6018 dan Muslim no. 47)</div></div></div>
+</section>
+
+<section class="view" id="v-kuis">
+<h2>Kuis skenario</h2>
+<div class="bar"><i id="qbar"></i></div>
+<div id="quiz"></div>
+</section>
+
+<section class="view" id="v-kasus">
+<h2>Studi kasus</h2>
+<p class="muted">Empat kasus nyata yang sudah dicek ulang dengan pemberitaan media dan putusan pengadilan. Ketuk setiap tahap untuk membuka.</p>
+<div class="card" style="background:var(--soft)"><b>Cara membaca studi kasus ini.</b> Tiga kasus pertama bersumber dari proposal dan sudah diperiksa ulang ke pemberitaan; satu kasus tambahan (Saracen) berasal dari pencarian baru. Kasus Holywings bukan hoaks, melainkan konten yang dinilai menyinggung agama. Kasus-kasus berbeda jenisnya, jadi bandingkan polanya, bukan menyamakannya.</div>
+<div class="card"><h3>Kerusuhan Tanjung Balai (2016)</h3>
+<div class="tl">
+<details><summary>Awal: keluhan soal pengeras suara azan</summary><p>Pada 22 Juli 2016, Meiliana mengeluhkan volume pengeras suara masjid kepada pemilik warung. Pada 29 Juli 2016, sejumlah pengurus masjid mendatangi rumahnya untuk meminta klarifikasi, lalu situasi memanas pada malam itu.</p></details>
+<details><summary>Penyebaran: pesan berantai dan media sosial</summary><p>Kabar tersebut beredar luas lewat pesan berantai dan media sosial sehingga cepat membesar dan memancing emosi massa.</p></details>
+<details><summary>Dampak: perusakan rumah ibadah</summary><p>Pada malam 29 hingga pagi 30 Juli 2016, massa membakar dan merusak sejumlah rumah ibadah. Jakarta Post dan SCMP melaporkan setidaknya 14 vihara dan kelenteng menjadi sasaran; tidak ada korban jiwa yang dilaporkan, tetapi kerugian mencapai miliaran rupiah.</p></details>
+<details><summary>Proses hukum</summary><p>Meiliana divonis 18 bulan penjara karena penodaan agama (Pasal 156a KUHP; Putusan PN Medan No. 1612/Pid.B/2018/PN.Mdn, 21 Agustus 2018). Putusan ini menuai kritik dari sejumlah lembaga, dan pemberitaan 2019 melaporkan hukumannya dikuatkan di tingkat banding. Di sisi lain, sejumlah pelaku perusakan dilaporkan divonis jauh lebih ringan.</p></details>
+</div>
+<p><b>Pelajaran:</b> kabar yang belum terverifikasi dapat berubah menjadi konflik horizontal dalam waktu singkat.</p></div>
+<div class="card"><h3>Pengubahan video pidato (2016)</h3>
+<div class="tl">
+<details><summary>Awal: potongan video pidato</summary><p>Basuki Tjahaja Purnama berpidato di Kepulauan Seribu pada 27 September 2016. Pada 6 Oktober 2016, Buni Yani mengunggah potongan sekitar 30 detik dari video yang aslinya berdurasi 1 jam 48 menit, dengan teks pendamping yang menghilangkan kata “pakai”, sehingga maknanya terdengar lebih memicu.</p></details>
+<details><summary>Dampak: memicu aksi massa</summary><p>Unggahan tersebut memicu aksi massa karena dipahami berbeda dari konteks aslinya.</p></details>
+<details><summary>Proses hukum</summary><p>Buni Yani divonis 1 tahun 6 bulan penjara karena terbukti mengubah informasi elektronik (Pasal 32 ayat (1) UU ITE; Putusan PN Bandung No. 674/Pid.Sus/2017/PN.Bdg, 14 November 2017). Pihaknya membantah mengedit video dan menyatakan hanya menulis teks pendamping. Terpisah, Basuki Tjahaja Purnama dijatuhi pidana 2 tahun penjara karena penodaan agama pada 9 Mei 2017.</p></details>
+</div>
+<p><b>Pelajaran:</b> konten yang dilepas dari konteks dan dimanipulasi dapat menjerat pelakunya secara pidana.</p></div>
+<div class="card"><h3>Sindikat Saracen (2017)</h3>
+<div class="tl">
+<details><summary>Awal: dugaan sindikat penyebar konten SARA</summary><p>Pada Agustus 2017, Bareskrim Polri mengungkap kelompok Saracen yang diduga menyediakan jasa penyebaran hoaks dan ujaran kebencian bernuansa SARA di media sosial, termasuk lewat akun dan situs berita.</p></details>
+<details><summary>Penangkapan</summary><p>Tiga orang ditangkap di tempat berbeda: Faizal Muhammad Tonong (21 Juli 2017, Jakarta Utara), Sri Rahayu Ningsih (5 Agustus 2017, Cianjur), dan Jasriadi (7 Agustus 2017, Pekanbaru), yang disebut sebagai ketua.</p></details>
+<details><summary>Sikap keagamaan</summary><p>MUI menyatakan tindakan semacam ini haram dengan merujuk Fatwa MUI No. 24 Tahun 2017 tentang bermuamalah melalui media sosial.</p></details>
+<details><summary>Proses hukum</summary><p>Sri Rahayu dilaporkan divonis 1 tahun penjara (PN Cianjur, Desember 2017). Jasriadi divonis 10 bulan penjara oleh PN Pekanbaru pada 6 April 2018 karena terbukti mengakses akun Facebook secara ilegal; hakim menilai anggapan publik bahwa Saracen penyebar kebencian SARA tidak terbukti dalam perkaranya. Pembelanya menyebut perkara ini sarat kepentingan.</p></details>
+</div>
+<p><b>Pelajaran:</b> hoaks bisa diproduksi secara terorganisasi, tetapi bedakan dugaan awal di berita dengan isi putusan pengadilan.</p></div>
+<div class="card"><h3>Promo Holywings (2022)</h3>
+<div class="tl">
+<details><summary>Awal: unggahan promosi di Instagram</summary><p>Akun Holywings Indonesia mengunggah promo minuman beralkohol gratis bagi pemilik nama “Muhammad” dan “Maria” (sumber menyebut 22–23 Juni 2022). Ini bukan hoaks, tetapi konten yang dinilai menyinggung agama.</p></details>
+<details><summary>Reaksi publik</summary><p>Banyak tokoh dan organisasi mengecam unggahan tersebut, termasuk pengurus PBNU. Sejumlah pihak melaporkannya ke polisi dengan dugaan penistaan agama. Pihak Holywings meminta maaf secara terbuka dan menyatakan promo itu tidak disengaja.</p></details>
+<details><summary>Tindak lanjut</summary><p>Pada 24 Juni 2022, Polres Metro Jakarta Selatan menetapkan enam orang pegawai dan direksi sebagai tersangka dengan pasal berlapis, termasuk penodaan agama. Pemprov DKI Jakarta juga mengecek perizinannya, dan pemberitaan menyebut izin usahanya dicabut. Putusan akhir perkaranya belum saya verifikasi.</p></details>
+</div>
+<p><b>Pelajaran:</b> satu unggahan yang menyentuh simbol keagamaan bisa menyebar dalam hitungan jam dan berujung konsekuensi hukum serta bisnis.</p></div>
+<h3 style="margin-top:24px">Pola yang berulang</h3>
+<div class="card"><ul style="margin:0;padding-left:20px"><li>Konten dilepas dari konteks atau dibingkai ulang agar memancing emosi.</li><li>Isu identitas agama dipakai sebagai pemicu kemarahan kelompok.</li><li>Penyebaran cepat lewat media sosial dan pesan berantai.</li><li>Akibatnya bisa berupa kerusuhan, proses pidana, bahkan hukuman bagi pembuat maupun penyebar.</li></ul></div>
+<p class="note">Sumber pengecekan: detik.com, Republika, Hukumonline, Tirto, Kumparan, Bisnis.com, Medcom, Kompas.tv, Jakarta Post, SCMP, dan Al Jazeera. Ringkasan ini bukan nasihat hukum. Rujuk putusan resmi untuk detail lengkap.</p>
+</section>
+
+<section class="view" id="v-pelajari">
+<h2>Pelajari: intisari penelitian</h2>
+<p class="muted">Ebook mini berisi bagian terpenting dari proposal. Ketuk setiap bab untuk membaca.</p>
+<div class="eb">
+<details><summary>Bab 1. Mengapa topik ini penting</summary>
+<p>Media sosial menjadi ruang publik baru, tetapi juga tempat subur bagi gangguan informasi. Penelitian Vosoughi dkk. (2018) terhadap sekitar 126.000 cerita di Twitter menemukan kabar bohong menyebar lebih jauh dan lebih cepat daripada kabar benar, dengan peluang di-retweet sekitar 70 persen lebih besar.</p>
+<ul><li>Pengguna internet Indonesia 2024: 221.563.479 jiwa (79,5%) (APJII).</li><li>Survei Mastel 2017: isu SARA (88,6%) termasuk hoaks yang paling sering diterima, dan media sosial menjadi saluran utamanya (92,4%).</li><li>Mafindo mencatat 2.330 hoaks sepanjang 2023, dengan 1.292 bertema politik.</li><li>Masa kampanye Pemilu 2024: Bawaslu menemukan 355 pelanggaran konten internet (340 ujaran kebencian, 10 politisasi SARA, 5 berita bohong).</li><li>Oktober 2024–Oktober 2025: Mafindo mencatat 1.593 hoaks, 773 (48,5%) bertema politik.</li></ul></details>
+<details><summary>Bab 2. Hoaks: pengertian dan ciri-cirinya</summary>
+<p>Hoaks adalah informasi tidak benar yang dikemas seolah-olah benar. Ciri umumnya:</p>
+<ul><li>Judul dan narasi provokatif, memancing marah, takut, atau benci.</li><li>Sumber tidak jelas atau mencatut nama tokoh dan lembaga.</li><li>Ada ajakan agar segera disebarkan tanpa verifikasi.</li><li>Foto, video, atau kutipan dimanipulasi atau dipotong dari konteks.</li><li>Tidak ada di media arus utama maupun situs pemeriksa fakta.</li></ul>
+<p><b>Hoaks bernuansa agama</b> memanfaatkan keyakinan, simbol, tokoh, ritual, atau kelompok keagamaan, misalnya hadis atau dalil palsu, potongan ceramah yang diedit, isu penyerangan rumah ibadah, dan pencatutan nama ulama.</p></details>
+<details><summary>Bab 3. Ujaran kebencian dan hubungannya dengan hoaks</summary>
+<p>Ujaran kebencian adalah ucapan, tulisan, gambar, atau tindakan yang menyerang, merendahkan, atau menghasut permusuhan terhadap seseorang atau kelompok berdasarkan identitasnya. Menurut SE Kapolri No. SE/6/X/2015, bentuknya meliputi penghinaan, pencemaran nama baik, penistaan, provokasi, penghasutan, dan penyebaran berita bohong.</p>
+<p>Hubungan keduanya: <b>informasi palsu memicu kemarahan, kemarahan berubah menjadi hujatan, hujatan berkembang menjadi ajakan memusuhi, persekusi, atau kekerasan.</b></p></details>
+<details><summary>Bab 4. Pandangan Islam: tabayyun dan menjaga lisan</summary>
+<ul><li>“Jika seseorang yang fasik datang kepadamu membawa berita, maka telitilah kebenarannya.” (QS. Al-Hujurat: 6)</li><li>“Janganlah engkau mengikuti sesuatu yang engkau tidak mempunyai ilmu tentangnya.” (QS. Al-Isra’: 36)</li><li>“Wahai orang-orang yang beriman, bertakwalah kepada Allah dan ucapkanlah perkataan yang benar.” (QS. Al-Ahzab: 70)</li><li>Larangan mengolok-olok dan saling mencela (QS. Al-Hujurat: 11).</li><li>Larangan memaki sesembahan pihak lain karena akan dibalas lebih buruk (QS. Al-An’am: 108).</li><li>“Cukuplah seseorang dianggap berdusta apabila ia menceritakan semua yang ia dengar.” (HR. Muslim, Muqaddimah no. 5)</li><li>“Barang siapa beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau diam.” (HR. Bukhari no. 6018, Muslim no. 47)</li></ul></details>
+<details><summary>Bab 5. Mengapa kita mudah terpengaruh</summary>
+<ul><li><b>Bias konfirmasi</b> (Nickerson, 1998): kecenderungan mencari dan mempercayai informasi yang sesuai keyakinan sendiri.</li><li><b>Identitas sosial</b> (Tajfel dan Turner, 1979): kita membedakan “kita” dan “mereka”, sehingga isu yang terasa menyerang agama kita memicu pembelaan emosional.</li><li><b>Filter bubble dan echo chamber</b> (Pariser; Sunstein): algoritma dan lingkaran yang sepandangan membuat kita jarang bertemu pandangan berbeda.</li></ul>
+<p>Faktor pendorong lainnya: rendahnya literasi digital dan literasi keagamaan, politik identitas dan momentum pemilu, akun anonim, serta moderasi konten dan penegakan hukum yang belum optimal.</p></details>
+<details><summary>Bab 6. Dampak bagi kerukunan</summary>
+<ul><li><b>Individu:</b> stigma, perundungan, penyebaran data pribadi (doxing), persekusi, tekanan psikologis.</li><li><b>Sosial:</b> prasangka, intoleransi, polarisasi, turunnya kepercayaan antarkelompok.</li><li><b>Keagamaan:</b> distorsi pemahaman ajaran dan citra negatif terhadap agama tertentu.</li><li><b>Kebangsaan:</b> potensi konflik horizontal dan melemahnya persatuan.</li></ul>
+<p>Al-Qur’an mengajarkan manusia diciptakan berbangsa dan bersuku agar saling mengenal (QS. Al-Hujurat: 13), serta prinsip “untukmu agamamu, dan untukku agamaku” (QS. Al-Kafirun: 6).</p></details>
+<details><summary>Bab 7. Upaya pencegahan dan penanggulangan</summary>
+<ul><li><b>Hukum:</b> UU ITE Pasal 28 ayat (2) dan (3) serta KUHP baru. Mahkamah Konstitusi (Putusan 105 dan 115/PUU-XXII/2024) membatasi penerapannya pada ujaran kebencian yang disengaja, di depan umum, dengan risiko nyata, dan pada kerusuhan di ruang fisik.</li><li><b>Literasi digital:</b> empat pilar Kominfo: cakap, budaya, etika, dan aman digital. Biasakan cek fakta, misalnya lewat turnbackhoax.id.</li><li><b>Moderasi beragama dan dakwah santun:</b> indikatornya komitmen kebangsaan, toleransi, antikekerasan, dan penerimaan budaya lokal (QS. An-Nahl: 125).</li><li><b>Platform dan pemerintah:</b> moderasi konten, fitur pelaporan, pelabelan informasi menyesatkan, regulasi dan edukasi publik.</li></ul></details>
+<details><summary>Bab 8. Temuan survei mini</summary>
+<p>Kuesioner terhadap 25 mahasiswa Teknik Industri Universitas Andalas angkatan 2026 (rata-rata skor keseluruhan 3,27 dari 4):</p>
+<ul><li>92% pernah melihat informasi bohong bernuansa agama; 96% pernah melihat unggahan yang merendahkan kelompok agama.</li><li>56% pernah melihat potongan ceramah atau dalil yang diedit; hanya 40% merasa konten itu sering muncul di beranda.</li><li>100% mengaku memeriksa sumber, mencari pembanding, dan tidak membagikan sebelum memastikan; 88% pernah menegur atau melaporkan konten kebencian.</li><li>100% setuju literasi digital dan tabayyun perlu diperkuat.</li></ul>
+<p class="note" style="margin-top:0">Catatan: n = 25, convenience sampling, dan jawaban perilaku bersifat laporan diri, sehingga tidak dapat digeneralisasi.</p></details>
+</div>
+<h3 style="margin-top:28px">Ringkasan cepat</h3>
+<div class="card"><h3>Tiga jenis gangguan informasi</h3>
+<p><b>Misinformasi:</b> informasi keliru yang disebarkan tanpa niat merugikan, misalnya membagikan dalil yang terpotong karena mengira benar.</p>
+<p><b>Disinformasi:</b> informasi keliru yang sengaja dibuat untuk menipu, misalnya tangkapan layar palsu yang mengatasnamakan tokoh agama.</p>
+<p style="margin:0"><b>Malinformasi:</b> fakta yang dibagikan untuk merugikan, misalnya menyebar data pribadi untuk memicu kemarahan. (Wardle dan Derakhshan, 2017)</p></div>
+<div class="card"><h3>Kritik atau ujaran kebencian?</h3>
+<p>Kritik menyasar gagasan, kebijakan, atau perbuatan dan disertai argumen. Ujaran kebencian menyerang martabat orang atau kelompok karena identitas keagamaannya.</p></div>
+<div class="card"><h3>Mengapa kita mudah percaya?</h3>
+<p><b>Bias konfirmasi:</b> kita lebih mudah percaya pada informasi yang cocok dengan keyakinan kita. <b>Identitas sosial:</b> isu yang terasa menyerang kelompok kita memancing pembelaan emosional. <b>Echo chamber:</b> algoritma sering menampilkan pandangan yang sejenis saja.</p></div>
+<div class="card"><h3>Sekilas aspek hukum</h3>
+<p>UU ITE Pasal 28 ayat (2) melarang menyebarkan informasi elektronik yang menghasut kebencian berdasarkan agama, dan Pasal 28 ayat (3) mengatur kabar bohong yang menimbulkan kerusuhan. Mahkamah Konstitusi (Putusan 105/PUU-XXII/2024 dan 115/PUU-XXII/2024) membatasi penerapannya.</p>
+<p class="note" style="margin:0">Informasi ini bukan nasihat hukum. Periksa teks resmi peraturan sebelum mengutip.</p></div>
+</section>
+
+</div></main>
+<footer><div class="wrap">TabayyunKit adalah produk turunan proposal “Hoaks dan Ujaran Kebencian Bernuansa Agama di Media Sosial”, Program Studi Teknik Industri, Universitas Andalas, 2026.</div></footer>
+
+<script>
+var VIEWS=["beranda","cek","alur","kuis","kasus","pelajari"];
+function show(){
+  var h=(location.hash||"#beranda").slice(1);
+  if(VIEWS.indexOf(h)<0)h="beranda";
+  VIEWS.forEach(function(v){document.getElementById("v-"+v).classList.toggle("on",v===h)});
+  document.querySelectorAll("#nav a").forEach(function(a){
+    if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",show);show();
+
+var CIRI=[
+ "Judul atau isinya sangat provokatif dan memancing marah, takut, atau benci.",
+ "Sumbernya tidak jelas, tidak bisa ditelusuri, atau mencatut nama tokoh dan lembaga.",
+ "Ada ajakan agar segera disebarkan kepada orang lain.",
+ "Foto, video, atau kutipannya tampak dipotong atau diubah dari konteks asli.",
+ "Tidak ditemukan di media arus utama maupun situs pemeriksa fakta."
+];
+var box=document.getElementById("chks");
+CIRI.forEach(function(t,i){
+  var l=document.createElement("label");l.className="chk";
+  l.innerHTML='<input type="checkbox" id="c'+i+'"><span>'+t+'</span>';
+  box.appendChild(l);
+});
+var res=document.getElementById("res");
+document.getElementById("btnCek").onclick=function(){
+  var n=0;CIRI.forEach(function(_,i){if(document.getElementById("c"+i).checked)n++});
+  var cls,txt;
+  if(n<=1){cls="low";txt="<b>Risiko rendah ("+n+" dari 5 ciri).</b> Tetap lakukan langkah periksa sumber dan bandingkan sebelum membagikan."}
+  else if(n<=3){cls="mid";txt="<b>Waspada ("+n+" dari 5 ciri).</b> Tahan dulu. Cari pembanding di turnbackhoax.id atau media resmi sebelum meneruskan."}
+  else{cls="high";txt="<b>Risiko tinggi ("+n+" dari 5 ciri).</b> Jangan dibagikan. Laporkan lewat fitur platform dan, bila perlu, tegur pengirim dengan santun."}
+  res.className="res show "+cls;res.innerHTML=txt+' <a href="#alur">Lihat alur tabayyun</a>';
+};
+document.getElementById("btnReset").onclick=function(){
+  CIRI.forEach(function(_,i){document.getElementById("c"+i).checked=false});res.className="res";
+};
+
+var Q=[
+ {q:"Kamu menerima pesan berantai: “Rumah ibadah diserang, SEBARKAN SEKARANG!” tanpa sumber. Apa langkah pertamamu?",o:["Langsung teruskan ke grup agar semua waspada","Berhenti dulu dan periksa sumber serta cari pembandingnya","Membalas dengan komentar marah"],a:1,e:"Tabayyun dimulai dari berhenti dan memeriksa. Pesan yang memancing emosi dan meminta segera disebar adalah ciri hoaks."},
+ {q:"Sebuah potongan video ceramah terlihat menghina agama lain. Yang paling tepat dilakukan?",o:["Mencari video utuh atau klarifikasi dari sumber resmi","Membagikan karena videonya sudah banyak ditonton","Mengajak orang lain menyerang pengunggahnya"],a:0,e:"Potongan video bisa menghilangkan konteks. Kasus pengubahan video pidato 2016 menunjukkan akibatnya bisa sampai ke pengadilan."},
+ {q:"Manakah yang termasuk kritik, bukan ujaran kebencian?",o:["“Kebijakan ini keliru karena datanya tidak mendukung.”","“Orang-orang agama X memang rendahan.”","“Mereka semua musuh, usir saja.”"],a:0,e:"Kritik menyasar gagasan atau kebijakan dengan argumen. Ujaran kebencian menyerang martabat kelompok karena identitasnya."},
+ {q:"Menurut QS. Al-An’am ayat 108, mengapa kita dilarang memaki sesembahan pihak lain?",o:["Karena mereka akan membalas dengan makian yang lebih buruk","Karena makian hanya boleh di media sosial","Karena tidak ada yang mendengar"],a:0,e:"Ayat ini melarang menghina keyakinan pihak lain karena penghinaan dapat dibalas lebih buruk dan permusuhan meluas."},
+ {q:"Kamu menemukan unggahan yang menghasut kebencian pada kelompok agama tertentu. Tindakan yang paling sesuai?",o:["Membiarkan saja","Melaporkan lewat fitur platform dan menegur dengan santun bila aman","Membalas dengan hujatan serupa"],a:1,e:"Melapor dan menegur dengan santun sejalan dengan dakwah yang beradab (QS. An-Nahl: 125). Membalas dengan hujatan hanya memperburuk keadaan."}
+];
+var qi=0,score=0,qbox=document.getElementById("quiz"),qbar=document.getElementById("qbar");
+function renderQ(){
+  if(qi>=Q.length){
+    qbar.style.width="100%";
+    qbox.innerHTML='<div class="card"><h3>Skor kamu: '+score+' dari '+Q.length+'</h3><p>'+(score>=4?"Bagus. Kamu sudah terbiasa berpikir kritis sebelum membagikan.":"Tidak apa-apa. Ulangi kuis dan pelajari alur tabayyun.")+'</p><button class="btn" id="again">Ulangi kuis</button> <a class="btn alt" href="#alur">Alur tabayyun</a></div>';
+    document.getElementById("again").onclick=function(){qi=0;score=0;renderQ()};return;
+  }
+  var d=Q[qi];qbar.style.width=(qi/Q.length*100)+"%";
+  var h='<div class="card"><p class="muted">Soal '+(qi+1)+' dari '+Q.length+'</p><h3>'+d.q+'</h3>';
+  d.o.forEach(function(t,i){h+='<button class="opt" data-i="'+i+'">'+t+'</button>'});
+  h+='<div class="fb" id="fb"></div><button class="btn" id="nx" style="display:none">'+(qi===Q.length-1?"Lihat skor":"Soal berikutnya")+'</button></div>';
+  qbox.innerHTML=h;
+  var done=false;
+  qbox.querySelectorAll(".opt").forEach(function(b){
+    b.onclick=function(){
+      if(done)return;done=true;
+      var i=+b.dataset.i;
+      if(i===d.a)score++;
+      qbox.querySelectorAll(".opt").forEach(function(x,k){if(k===d.a)x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+      var fb=document.getElementById("fb");fb.className="fb show";fb.innerHTML="<b>"+(i===d.a?"Tepat.":"Belum tepat.")+"</b> "+d.e;
+      var nx=document.getElementById("nx");nx.style.display="inline-block";
+      nx.onclick=function(){qi++;renderQ()};
+    };
+  });
+}
+renderQ();
+</script>
+</body>
+</html>
